@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generate Icons</title>
+</head>
+
+<body>
+    <script>
+        function generateIcon(size, filename) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#6c63ff');
+            grad.addColorStop(1, '#a78bfa');
+
+            // Rounded rect background
+            const r = size * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(size - r, 0);
+            ctx.quadraticCurveTo(size, 0, size, r);
+            ctx.lineTo(size, size - r);
+            ctx.quadraticCurveTo(size, size, size - r, size);
+            ctx.lineTo(r, size);
+            ctx.quadraticCurveTo(0, size, 0, size - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Arrow up (send)
+            ctx.save();
+            ctx.translate(size * 0.32, size * 0.5);
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.beginPath();
+            const aw = size * 0.14;
+            const ah = size * 0.28;
+            ctx.moveTo(0, -ah * 0.5);
+            ctx.lineTo(aw * 0.5, 0);
+            ctx.lineTo(aw * 0.18, 0);
+            ctx.lineTo(aw * 0.18, ah * 0.5);
+            ctx.lineTo(-aw * 0.18, ah * 0.5);
+            ctx.lineTo(-aw * 0.18, 0);
+            ctx.lineTo(-aw * 0.5, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // Arrow down (receive)
+            ctx.save();
+            ctx.translate(size * 0.68, size * 0.5);
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.beginPath();
+            ctx.moveTo(0, ah * 0.5);
+            ctx.lineTo(aw * 0.5, 0);
+            ctx.lineTo(aw * 0.18, 0);
+            ctx.lineTo(aw * 0.18, -ah * 0.5);
+            ctx.lineTo(-aw * 0.18, -ah * 0.5);
+            ctx.lineTo(-aw * 0.18, 0);
+            ctx.lineTo(-aw * 0.5, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // Connection line
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+            ctx.lineWidth = size * 0.015;
+            ctx.setLineDash([size * 0.02, size * 0.015]);
+            ctx.beginPath();
+            ctx.moveTo(size * 0.42, size * 0.5);
+            ctx.lineTo(size * 0.58, size * 0.5);
+            ctx.stroke();
+
+            canvas.toBlob(function (blob) {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = filename;
+                a.click();
+            }, 'image/png');
+        }
+
+        generateIcon(192, 'icon-192.png');
+        setTimeout(() => generateIcon(512, 'icon-512.png'), 500);
+        setTimeout(() => {
+            // Logo
+            const c = document.createElement('canvas');
+            c.width = 600; c.height = 200;
+            const ctx = c.getContext('2d');
+            const g = ctx.createLinearGradient(0, 0, 600, 0);
+            g.addColorStop(0, '#6c63ff'); g.addColorStop(1, '#a78bfa');
+            ctx.fillStyle = '#0c0e14';
+            ctx.fillRect(0, 0, 600, 200);
+            ctx.font = 'bold 48px Inter, sans-serif';
+            ctx.fillStyle = g.addColorStop ? '#a78bfa' : '#a78bfa';
+
+            // Gradient text
+            const tg = ctx.createLinearGradient(120, 0, 480, 0);
+            tg.addColorStop(0, '#6c63ff'); tg.addColorStop(1, '#a78bfa');
+            ctx.fillStyle = tg;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('File Transfer', 300, 90);
+            ctx.font = '18px Inter, sans-serif';
+            ctx.fillStyle = '#9ca3af';
+            ctx.fillText('Peer-to-Peer • Zero Backend • Encrypted', 300, 140);
+
+            c.toBlob(function (blob) {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'logo.png';
+                a.click();
+            }, 'image/png');
+        }, 1000);
+
+        document.body.innerHTML = '<h2 style="font-family:sans-serif;padding:40px;">Generating icons... Check your downloads folder, then place them in assets/icons/ and assets/images/</h2>';
+    </script>
+</body>
+
+</html>

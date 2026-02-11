@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="File Transfer App — Receive files peer-to-peer">
+    <title>Receive Files — File Transfer App</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+    <meta name="theme-color" content="#0c0e14">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- NAVIGATION -->
+        <nav class="nav-bar">
+            <a href="./index.html" class="nav-brand">
+                <img src="./assets/icons/icon-192.png" alt="Logo">
+                <span>File Transfer</span>
+            </a>
+            <div class="nav-links">
+                <a href="./sender.html" class="btn btn-secondary btn-sm">📤 Send</a>
+            </div>
+        </nav>
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <h1 class="app-title">📥 Receive Files</h1>
+            <p class="app-subtitle">Wait for a peer connection and receive files securely</p>
+        </header>
+
+        <!-- CONNECTION STATUS -->
+        <div class="card">
+            <div class="card-title"><span class="icon">🔗</span> Connection</div>
+
+            <div class="connection-status" id="connection-status">
+                <div class="status-dot status-idle" id="status-dot"></div>
+                <span id="status-text">idle</span>
+            </div>
+
+            <!-- My Peer ID -->
+            <div class="peer-id-container">
+                <span class="peer-id-label">Your ID</span>
+                <span id="my-peer-id">Generating...</span>
+                <button class="btn btn-secondary btn-sm" id="copy-id-btn">Copy ID</button>
+            </div>
+
+            <!-- Connect to Sender (optional reverse connect) -->
+            <div class="input-group">
+                <input type="text" class="input-text" id="sender-id-input"
+                    placeholder="Enter sender's peer ID (optional)">
+                <button class="btn btn-primary" id="connect-btn">Connect</button>
+            </div>
+
+            <!-- Session Controls -->
+            <div class="btn-group">
+                <button class="btn btn-secondary btn-sm" id="regenerate-btn">🔄 Regenerate Session</button>
+                <button class="btn btn-secondary btn-sm" id="new-session-btn">✨ New Session</button>
+            </div>
+        </div>
+
+        <!-- SAVE FOLDER -->
+        <div class="card">
+            <div class="card-title"><span class="icon">💾</span> Save Location</div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
+                Choose a folder to automatically save received files. Chromium desktop + HTTPS required.
+            </p>
+            <button class="btn btn-primary btn-sm" id="select-folder-btn">📂 Select Save Folder</button>
+            <div class="fs-status fs-unsupported" id="fs-status">Not configured</div>
+        </div>
+
+        <!-- WAITING / INCOMING -->
+        <div id="waiting-section">
+            <div class="card">
+                <div class="card-title"><span class="icon">⏳</span> Waiting</div>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    Share your Peer ID with the sender. Files will appear here automatically once the transfer begins.
+                </p>
+            </div>
+        </div>
+
+        <!-- TRANSFER SECTION -->
+        <div id="transfer-section" style="display:none;">
+            <!-- Current Transfer -->
+            <div class="card">
+                <div class="card-title"><span class="icon">📊</span> Transfer Progress</div>
+
+                <div style="margin-bottom:12px;">
+                    <span style="font-size:0.82rem; color:var(--text-muted);">File: </span>
+                    <span id="current-file-name" style="font-size:0.9rem; font-weight:600;"></span>
+                    <span id="current-file-size"
+                        style="font-size:0.82rem; color:var(--text-muted); margin-left:8px;"></span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-track">
+                        <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+                    </div>
+                    <div id="progress-text">0%</div>
+                </div>
+
+                <div class="speed-display">
+                    <span class="speed-label">Speed</span>
+                    <span id="transfer-speed">—</span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="card">
+                <div class="card-title"><span class="icon">📈</span> Session Stats</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-files">0</div>
+                        <div class="stat-label">Files Received</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-size">0 B</div>
+                        <div class="stat-label">Total Size</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-duplicates">0</div>
+                        <div class="stat-label">Duplicates Blocked</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-duration">0s</div>
+                        <div class="stat-label">Session Duration</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Received Files -->
+            <div class="card">
+                <div class="card-title"><span class="icon">✅</span> Received Files</div>
+                <div id="received-files"></div>
+            </div>
+        </div>
+
+        <!-- LOG -->
+        <div class="card">
+            <div class="card-title"><span class="icon">📋</span> Activity Log</div>
+            <div class="log-container" id="log"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="./js/common.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/receiver.js"></script>
+</body>
+
+</html>

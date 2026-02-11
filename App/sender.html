@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="File Transfer App — Send files peer-to-peer">
+    <title>Send Files — File Transfer App</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+    <meta name="theme-color" content="#0c0e14">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- NAVIGATION -->
+        <nav class="nav-bar">
+            <a href="./index.html" class="nav-brand">
+                <img src="./assets/icons/icon-192.png" alt="Logo">
+                <span>File Transfer</span>
+            </a>
+            <div class="nav-links">
+                <a href="./receiver.html" class="btn btn-secondary btn-sm">📥 Receive</a>
+            </div>
+        </nav>
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <h1 class="app-title">📤 Send Files</h1>
+            <p class="app-subtitle">Select files and send them directly to a connected receiver</p>
+        </header>
+
+        <!-- CONNECTION STATUS -->
+        <div class="card">
+            <div class="card-title"><span class="icon">🔗</span> Connection</div>
+
+            <div class="connection-status" id="connection-status">
+                <div class="status-dot status-idle" id="status-dot"></div>
+                <span id="status-text">idle</span>
+            </div>
+
+            <!-- My Peer ID -->
+            <div class="peer-id-container">
+                <span class="peer-id-label">Your ID</span>
+                <span id="my-peer-id">Generating...</span>
+                <button class="btn btn-secondary btn-sm" id="copy-id-btn">Copy ID</button>
+            </div>
+
+            <!-- Connect to Receiver -->
+            <div class="input-group">
+                <input type="text" class="input-text" id="receiver-id-input" placeholder="Enter receiver's peer ID">
+                <button class="btn btn-primary" id="connect-btn">Connect</button>
+            </div>
+
+            <!-- Session Controls -->
+            <div class="btn-group">
+                <button class="btn btn-secondary btn-sm" id="regenerate-btn">🔄 Regenerate Session</button>
+                <button class="btn btn-secondary btn-sm" id="new-session-btn">✨ New Session</button>
+            </div>
+        </div>
+
+        <!-- FILE SELECTION -->
+        <div class="card" id="file-section" style="display:none;">
+            <div class="card-title"><span class="icon">📁</span> Select Files</div>
+
+            <div class="file-input-wrapper">
+                <div class="file-drop-zone" onclick="document.getElementById('file-input').click()">
+                    <div class="drop-icon">📄</div>
+                    <div class="drop-text">Click to select files</div>
+                    <div class="drop-hint">or use the folder button below</div>
+                </div>
+                <input type="file" id="file-input" multiple>
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('folder-input').click()">📂
+                    Select Folder</button>
+                <input type="file" id="folder-input" webkitdirectory multiple style="display:none;">
+            </div>
+
+            <div id="file-count"></div>
+            <div class="file-list" id="file-list"></div>
+
+            <button class="btn btn-primary" id="send-btn" disabled>🚀 Send Files</button>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="card" id="progress-section" style="display:none;">
+            <div class="card-title"><span class="icon">📊</span> Transfer Progress</div>
+
+            <div class="progress-container">
+                <div class="progress-track">
+                    <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+                </div>
+                <div id="progress-text">0%</div>
+            </div>
+        </div>
+
+        <!-- LOG -->
+        <div class="card">
+            <div class="card-title"><span class="icon">📋</span> Activity Log</div>
+            <div class="log-container" id="log"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="./js/common.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/sender.js"></script>
+</body>
+
+</html>

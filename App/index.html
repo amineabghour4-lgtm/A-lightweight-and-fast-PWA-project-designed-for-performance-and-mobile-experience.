@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="File Transfer App — Peer-to-peer file transfer directly in your browser. No servers, no uploads, no limits.">
+  <title>File Transfer App</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <meta name="theme-color" content="#0c0e14">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- NAVIGATION -->
+    <nav class="nav-bar">
+      <div class="nav-brand">
+        <img src="./assets/icons/icon-192.png" alt="Logo">
+        <span>File Transfer</span>
+      </div>
+      <div class="nav-links">
+        <a href="./sender.html" class="btn btn-secondary btn-sm">Send</a>
+        <a href="./receiver.html" class="btn btn-secondary btn-sm">Receive</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="landing-hero">
+      <h1 class="hero-title">Peer-to-Peer File Transfer</h1>
+      <p class="hero-subtitle">
+        Send files directly between browsers — no server, no cloud, no limits.
+        Encrypted, verified, and completely private.
+      </p>
+      <div class="hero-actions">
+        <a href="./sender.html" class="hero-btn hero-btn-sender">
+          📤 Send Files
+        </a>
+        <a href="./receiver.html" class="hero-btn hero-btn-receiver">
+          📥 Receive Files
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">End-to-End Encrypted</h3>
+        <p class="feature-desc">WebRTC establishes a direct encrypted tunnel between devices. Your files never touch any server.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Lightning Fast</h3>
+        <p class="feature-desc">Direct peer-to-peer connection means maximum speed with zero cloud overhead. Like AirDrop, for any browser.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3 class="feature-title">Integrity Verified</h3>
+        <p class="feature-desc">Every file is SHA-256 hashed before and after transfer. Any corruption is detected and blocked.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3 class="feature-title">Works Everywhere</h3>
+        <p class="feature-desc">Install as a PWA on any device. Works on desktop, mobile, tablets — any modern browser.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚫</div>
+        <h3 class="feature-title">Zero Backend</h3>
+        <p class="feature-desc">Fully static. No server logic, no accounts, no tracking. Deploy on GitHub Pages and go.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3 class="feature-title">Duplicate Protection</h3>
+        <p class="feature-desc">Automatic SHA-256 deduplication. Files already received are detected and skipped instantly.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="text-align: center; padding: 40px 0 20px; color: var(--text-muted); font-size: 0.8rem;">
+      <p>File Transfer App — Zero-backend P2P file sharing</p>
+      <p style="margin-top: 4px; opacity: 0.6;">Built with WebRTC • Vanilla JS • PWA</p>
+    </footer>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
